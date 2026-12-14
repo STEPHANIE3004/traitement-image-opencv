@@ -1,4 +1,4 @@
-# 🖼️ Traitement d'Image — Pipeline Vision Algorithmique (OpenCV)
+# 🖼️ Traitement d'Image : Pipeline Vision Algorithmique (OpenCV)
 
 Pipeline modulaire de traitement d'image en 8 étapes avec OpenCV : du prétraitement (filtrage, seuillage) à la segmentation et la détection de formes. Base algorithmique directement applicable à la vision embarquée (Raspberry Pi, caméra industrielle).
 
@@ -8,7 +8,7 @@ Pipeline modulaire de traitement d'image en 8 étapes avec OpenCV : du prétrait
 
 ---
 
-## 🎯 Pourquoi ces techniques — le contexte embarqué
+## 🎯 Pourquoi ces techniques : le contexte embarqué
 
 Ces algorithmes ne sont pas choisis arbitrairement. Ils constituent la **chaîne de traitement standard** avant tout système de détection basé sur la vision :
 
@@ -40,7 +40,7 @@ Image brute (caméra)
 [8] Détection formes + bounding box → extraction des objets d'intérêt
 ```
 
-En vision embarquée (Raspberry Pi + caméra, ligne de production, véhicule autonome), ce pipeline tourne **avant** tout modèle ML — c'est lui qui conditionne la qualité des features extraites.
+En vision embarquée (Raspberry Pi + caméra, ligne de production, véhicule autonome), ce pipeline tourne **avant** tout modèle ML : c'est lui qui conditionne la qualité des features extraites.
 
 ---
 
@@ -49,7 +49,7 @@ En vision embarquée (Raspberry Pi + caméra, ligne de production, véhicule aut
 ### Filtrage (étapes 2–3)
 
 ```python
-# Gaussien : convolution avec noyau gaussien — atténue le bruit aléatoire
+# Gaussien : convolution avec noyau gaussien, atténue le bruit aléatoire
 cv2.GaussianBlur(img, ksize=(5,5), sigmaX=0)
 
 # Médian : remplace chaque pixel par la médiane de son voisinage
@@ -62,12 +62,12 @@ cv2.medianBlur(img, ksize=5)
 ### Seuillage adaptatif (étape 4)
 
 ```python
-# Seuil local calculé dans une fenêtre 11×11 — résistant aux gradients d'éclairage
+# Seuil local calculé dans une fenêtre 11×11 : résistant aux gradients d'éclairage
 cv2.adaptiveThreshold(img, 255,
     cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, blockSize=11, C=2)
 ```
 
-**Avantage vs seuil global :** un seuil global échoue si l'éclairage n'est pas uniforme (ombre partielle, rétro-éclairage). Le seuillage adaptatif s'adapte localement — essentiel en conditions réelles.
+**Avantage vs seuil global :** un seuil global échoue si l'éclairage n'est pas uniforme (ombre partielle, rétro-éclairage). Le seuillage adaptatif s'adapte localement, essentiel en conditions réelles.
 
 ### Détection de contours Canny (étape 5)
 
@@ -126,7 +126,7 @@ Détection : 5 formes détectées (rectangle, cercle, ellipse, triangle, carré)
 
 ## 🔗 Lien avec les systèmes embarqués
 
-Ce pipeline est la base de la composante vision du projet **Voiture Robot Intelligente** (détection somnolence) — où OpenCV est utilisé pour le prétraitement des frames avant MediaPipe Face Mesh. Les mêmes techniques (filtrage, seuillage) sont applicables à :
+Ce pipeline est la base de la composante vision du projet **Voiture Robot Intelligente** (détection somnolence), où OpenCV est utilisé pour le prétraitement des frames avant MediaPipe Face Mesh. Les mêmes techniques (filtrage, seuillage) sont applicables à :
 
 - Détection de lignes de voie (TCRT5000 → caméra)
 - Lecture de codes QR / RFID visuel
@@ -137,7 +137,7 @@ Ce pipeline est la base de la composante vision du projet **Voiture Robot Intell
 
 ## ⚠️ Limites connues
 
-**Pipeline sans apprentissage.** Ces méthodes sont déterministes — elles ne s'adaptent pas à de nouvelles classes d'objets. Pour la détection d'objets génériques, un modèle CNN (YOLO, MobileNet) prendrait le relais après cette étape de prétraitement.
+**Pipeline sans apprentissage.** Ces méthodes sont déterministes : elles ne s'adaptent pas à de nouvelles classes d'objets. Pour la détection d'objets génériques, un modèle CNN (YOLO, MobileNet) prendrait le relais après cette étape de prétraitement.
 
 **Performance non optimisée pour temps réel.** Sur Raspberry Pi 4, ce pipeline tourne à ~15–20 fps sur des images 640×480. Pour des applications temps réel à 30 fps, il faudrait réduire la résolution ou utiliser OpenCV avec accélération NEON ARM.
 
@@ -176,4 +176,4 @@ python traitement_image.py --no-display
 
 ## 👩‍💻 Auteure
 
-**Vanelle Stéphanie MANGOUA** — Recherche d'alternance en IA & Systèmes Embarqués
+**Vanelle Stéphanie MANGOUA** (recherche d'alternance en IA & Systèmes Embarqués)
